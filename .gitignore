@@ -14,6 +14,7 @@ downloads/
 *.mp4
 *.srt
 *.env
+*.wav
 
 .vscode
 .github

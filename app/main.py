@@ -3,6 +3,7 @@ from fastapi import FastAPI, Body, HTTPException
 import shutil, os
 from .pipeline import run_pipeline
   # ← your existing heavy pipeline
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 import random
@@ -26,6 +27,9 @@ SUMMARY_MAX_TOKENS = int(os.getenv("SUMMARY_MAX_TOKENS", "120"))
 SUMMARY_MAX_CHARS = int(os.getenv("SUMMARY_MAX_CHARS", "2000"))
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "ollama")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
 def extract_reel_id(instagram_url: str) -> str:
     """
     Return the segment that follows /reels/ in an Instagram Reel URL.
@@ -43,6 +47,37 @@ def extract_reel_id(instagram_url: str) -> str:
         except (ValueError, IndexError):
             continue
     raise HTTPException(400, "Could not extract reel ID from URL")
+
+
+def _resolve_mock_wav(reel_id: str) -> str:
+    filename = f"{reel_id}.wav"
+    direct_candidates = [
+        PROJECT_ROOT / "audios" / filename,
+        PROJECT_ROOT / "temp" / filename,
+        PROJECT_ROOT / filename,
+    ]
+
+    for path in direct_candidates:
+        if path.is_file():
+            return str(path.resolve())
+
+    nested_candidates = []
+    for root in (PROJECT_ROOT / "audios", PROJECT_ROOT / "temp"):
+        if root.exists():
+            nested_candidates.extend(path for path in root.rglob(filename) if path.is_file())
+
+    if nested_candidates:
+        return str(sorted(nested_candidates)[0].resolve())
+
+    searched = direct_candidates + [
+        PROJECT_ROOT / "audios" / "**" / filename,
+        PROJECT_ROOT / "temp" / "**" / filename,
+    ]
+    raise HTTPException(
+        400,
+        "Mock WAV not found for reel ID "
+        f"{reel_id}. Searched: {', '.join(str(path) for path in searched)}",
+    )
 
 
 def _coerce_bool(value: Any) -> bool:
@@ -85,16 +120,17 @@ async def process(payload: dict = Body(...)):
     if not url:
         raise HTTPException(400, "JSON body must contain a 'url' field")
 
+    print("Flag 1")
     reel_id = extract_reel_id(url)
     mock    = _coerce_bool(payload.get("mock", True))
-
+    print("Flag_2")
     result = None
     try:
         if mock:
             # Mock mode: just look for a pre-made WAV named <reel_id>.wav
-            wav_path = os.path.abspath(f"{reel_id}.wav")
-            if not os.path.exists(wav_path):
-                raise HTTPException(400, f"Mock WAV not found: {wav_path}")
+            print("Flag_3")
+            wav_path = _resolve_mock_wav(reel_id)
+            print(wav_path)
             result = run_pipeline(audio_path=wav_path)     # your existing inference step
         else:
             result = run_pipeline(video_url=url)

@@ -15,7 +15,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         url: reelUrl,
-        mock: Boolean(request.mock) || false,
+        mock: Boolean(request.mock) || true,
       }),
     })
       .then(async (response) => {

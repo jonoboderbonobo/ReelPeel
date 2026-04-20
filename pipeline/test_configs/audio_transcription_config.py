@@ -3,6 +3,7 @@ from pipeline.test_configs.test_extraction import RESEARCH_MODULE, VERIFICATION_
 from pipeline.test_configs.preprompts import PROMPT_TMPL_S3_SPECIFIC, PROMPT_TMPL_S3_BALANCED, PROMPT_TMPL_S3_ATM_ASSISTED
 
 BASE_TEMPERATURE = 0.0
+BASE_MODEL = "llama3.2:3b"
 
 AUDIO_PIPELINE_CONFIG = {
     "name": "Audio_To_Transcript_Run",
@@ -12,14 +13,14 @@ AUDIO_PIPELINE_CONFIG = {
             "type": "audio_to_transcript",
             "settings": {
                 "audio_path": "audios/audio.wav",
-                "whisper_model": "large-v3",
+                "whisper_model": "tiny.en",
                 "translate_non_english": True,
             },
         },
         {
             "type": "extraction",
             "settings": {
-                "model": "gemma3:12b",
+                "model": BASE_MODEL,
                 "prompt_template": PROMPT_TMPL_S2,
                 "temperature": BASE_TEMPERATURE,
             },
@@ -27,7 +28,7 @@ AUDIO_PIPELINE_CONFIG = {
         {
             "type": "generate_query",  # Step 3 (multi-prompt)
             "settings": {
-                "model": "gemma3:12b",
+                "model": BASE_MODEL,
                 "temperature": BASE_TEMPERATURE,
                 "prompt_templates": [
                     {"name": "balanced", "template": PROMPT_TMPL_S3_BALANCED},
@@ -52,7 +53,7 @@ AUDIO_PIPELINE_CONFIG = {
         {
                 "type": "truthness",
                 "settings": {
-                    "model": "gemma3:12b",
+                    "model": BASE_MODEL,
                     "prompt_template": PROMPT_TMPL_S7,
                     "temperature": BASE_TEMPERATURE,
                 }

@@ -30,7 +30,7 @@ from pipeline.test_configs.preprompts import (
 
 BASE_TEMPERATURE = 0.7
 BASE_MIN_RELEVANCE = 0.65
-BASE_MODEL = "gemma3:27b"
+BASE_MODEL = "llama3.2:3b"
 
 
 BASE_WEIGHT = 0.4

@@ -89,7 +89,7 @@ class StatementToQueryStep(PipelineStep):
 
         base_urls = self._resolve_base_urls()
         if not base_urls:
-            base_urls = ["http://localhost:11434/v1"]
+            base_urls = ["http://localhost:8000/v1"]
 
         max_workers = self._resolve_max_workers(len(tasks), base_urls)
         results_by_task = {}
@@ -487,9 +487,9 @@ class StatementToQueryStep(PipelineStep):
         if self._is_truthy(os.environ.get("OLLAMA_MULTI_INSTANCE")):
             host = os.environ.get("OLLAMA_MULTI_HOST", "127.0.0.1")
             try:
-                base_port = int(os.environ.get("OLLAMA_MULTI_BASE_PORT", "11434"))
+                base_port = int(os.environ.get("OLLAMA_MULTI_BASE_PORT", "8000"))
             except Exception:
-                base_port = 11434
+                base_port = 8000
             count = self._resolve_multi_count()
             return [f"http://{host}:{base_port + i}/v1" for i in range(count)]
 
@@ -497,7 +497,7 @@ class StatementToQueryStep(PipelineStep):
         if env_base:
             return [env_base]
 
-        base_url = llm_settings.get("base_url") or "http://localhost:11434/v1"
+        base_url = llm_settings.get("base_url") or "http://localhost:8000/v1"
         return [base_url]
 
     def _resolve_multi_count(self) -> int:
@@ -521,9 +521,9 @@ class StatementToQueryStep(PipelineStep):
         # Fallback: probe consecutive ports for running Ollama instances.
         host = os.environ.get("OLLAMA_MULTI_HOST", "127.0.0.1")
         try:
-            base_port = int(os.environ.get("OLLAMA_MULTI_BASE_PORT", "11434"))
+            base_port = int(os.environ.get("OLLAMA_MULTI_BASE_PORT", "8000"))
         except Exception:
-            base_port = 11434
+            base_port = 8000
 
         max_probe = 8
         count = 0

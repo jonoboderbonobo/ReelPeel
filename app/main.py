@@ -21,11 +21,16 @@ app.add_middleware(
     expose_headers=["*"],
 )
 
-SUMMARY_MODEL = os.getenv("SUMMARY_MODEL", "gemma3:12b")
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+SUMMARY_MODEL = os.getenv("SUMMARY_MODEL", "llama3.2:3b")
 SUMMARY_TEMPERATURE = float(os.getenv("SUMMARY_TEMPERATURE", "0.0"))
 SUMMARY_MAX_TOKENS = int(os.getenv("SUMMARY_MAX_TOKENS", "120"))
 SUMMARY_MAX_CHARS = int(os.getenv("SUMMARY_MAX_CHARS", "2000"))
-LLM_BASE_URL = os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "http://localhost:8000/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "ollama")
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 

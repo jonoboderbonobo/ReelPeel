@@ -9,8 +9,8 @@ from pipeline.test_configs.preprompts import PROMPT_TMPL_S3_SPECIFIC, PROMPT_TMP
 
 BASE_TEMPERATURE = 0.1
 SCORES_MIN_RELEVANCE = 0.7
-BASE_MODEL="gemma3:27b" 
-# gemma3:27b / 12b
+BASE_MODEL="llama3.2:3b" 
+# llama3.2:3b (was gemma3:27b / 12b)
 # hf.co/mradermacher/medgemma-27b-text-it-GGUF:Q4_K_M
 # hf.co/mradermacher/DeepSeek-R1-Distill-Qwen-32B-Medical-GGUF:Q6_K
 
@@ -19,12 +19,12 @@ WHISPER_MODEL = "tiny.en"
 # turbo
 # tiny
 
-STEP_3_MODEL = "gemma3:12b" # Query Generation Model
+STEP_3_MODEL = "llama3.2:3b" # Query Generation Model
 RETMAX = 10  # Number of articles per query
 
 FILTER_VERIFICATION_MODULE_ENABLED = False
 
-STEP_7_MODEL = "gemma3:27b" # Final Truthness Model
+STEP_7_MODEL = "llama3.2:3b" # Final Truthness Model
 STEP_7_PROMPT = PROMPT_TMPL_S7_ACTIONABLE_ADVICE
 # PROMPT_TMPL_S7
 # PROMPT_TMPL_S7_METRICS

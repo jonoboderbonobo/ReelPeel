@@ -8,7 +8,7 @@ from typing import Any, Dict, List
 import pandas as pd
 import requests
 
-OLLAMA_DEFAULT_URL = "http://localhost:11434"
+OLLAMA_DEFAULT_URL = "http://localhost:8000"
 OLLAMA_GENERATE_ENDPOINT = "/api/generate"
 
 
@@ -120,7 +120,7 @@ def main() -> int:
     ap.add_argument("--input", required=True, help="Path to input CSV.")
     ap.add_argument("--output", required=True, help="Path to output CSV.")
     ap.add_argument("--lang", choices=["en", "de", "both"], default="en", help="Which claim column(s) to use.")
-    ap.add_argument("--model", default="gemma3:27b", help="Ollama model name, e.g. gemma3:27b")
+    ap.add_argument("--model", default="llama3.2:3b", help="Ollama model name, e.g. llama3.2:3b")
     ap.add_argument("--ollama-url", default=OLLAMA_DEFAULT_URL, help="Ollama base URL, e.g. http://localhost:11434")
     ap.add_argument("--no-llm", action="store_true", help="Only extract claim+label (no statement generation).")
     ap.add_argument("--limit", type=int, default=0, help="Optional limit for quick tests (0 = no limit).")

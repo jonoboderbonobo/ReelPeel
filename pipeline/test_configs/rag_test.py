@@ -38,7 +38,7 @@ RAG_TEST_CONFIG = {
         {
                 "type": "truthness",
                 "settings": {
-                    "model": "gemma3:12b",
+                    "model": "llama3.2:3b",
                     "prompt_template": PROMPT_TMPL_S7
                 }
             },

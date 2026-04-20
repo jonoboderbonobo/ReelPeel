@@ -98,13 +98,13 @@ def _validate_ollama_models(config: Dict, models: Set[str]) -> List[str]:
     }
     if not env_base_url and multi_enabled:
         host = os.environ.get("OLLAMA_MULTI_HOST", "127.0.0.1")
-        base_port = os.environ.get("OLLAMA_MULTI_BASE_PORT", "11434")
+        base_port = os.environ.get("OLLAMA_MULTI_BASE_PORT", "8000")
         env_base_url = f"http://{host}:{base_port}/v1"
 
     base_url = (
         llm_settings.get("base_url")
         or env_base_url
-        or "http://localhost:11434/v1"
+        or "http://localhost:8000/v1"
     )
     ctx_len = _resolve_llm_context_length(config)
 
@@ -171,7 +171,7 @@ def _resolve_llm_context_length(config: Dict[str, Any]) -> int:
         }
         if not env_base_url and multi_enabled:
             host = os.environ.get("OLLAMA_MULTI_HOST", "127.0.0.1")
-            base_port = os.environ.get("OLLAMA_MULTI_BASE_PORT", "11434")
+            base_port = os.environ.get("OLLAMA_MULTI_BASE_PORT", "8000")
             env_base_url = f"http://{host}:{base_port}/v1"
 
         base_url = (
@@ -180,7 +180,7 @@ def _resolve_llm_context_length(config: Dict[str, Any]) -> int:
             or ""
         )
         base_url_lower = str(base_url).lower()
-        if "ollama" in base_url_lower or "11434" in base_url_lower:
+        if "ollama" in base_url_lower or "11434" in base_url_lower or "8000" in base_url_lower:
             return 65536
         return 0
     try:

@@ -17,7 +17,7 @@ import uvicorn
 load_dotenv("/data/home/jak38842/disk/fact_checker/secrets.env", override=True)
 
 # --- CONFIGURATION ---
-SHARED_DIR = "/data/home/jak38842/disk/fact_checker/pubmed_db_cache"
+SHARED_DIR = "/home/jak38842/ai-day/pubmedCache"
 DB_FILE = os.path.join(SHARED_DIR, "pubmed_cache.db")
 
 IDLE_TIMEOUT = 300  # 5 minutes
@@ -175,4 +175,4 @@ async def proxy_pubmed(util: str, request: Request):
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8080)
+    uvicorn.run(app, host="127.0.0.1", port=8765)

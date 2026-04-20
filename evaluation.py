@@ -800,7 +800,7 @@ def main():
     gpu_ids = detect_available_gpus()
     use_parallel = len(configs) > 1 and len(gpu_ids) > 1
     ollama_host = os.environ.get("OLLAMA_MULTI_HOST", "127.0.0.1")
-    ollama_base_port = int(os.environ.get("OLLAMA_MULTI_BASE_PORT", "11434"))
+    ollama_base_port = int(os.environ.get("OLLAMA_MULTI_BASE_PORT", "8000"))
     default_base_url = _ollama_base_url(ollama_host, ollama_base_port)
     env_base_url = os.environ.get("LLM_BASE_URL") or os.environ.get("OLLAMA_BASE_URL")
     base_urls = [env_base_url or default_base_url]

@@ -7,7 +7,7 @@ import urllib.request
 import urllib.error
 
 # Must match the path in pubmed_proxy.py
-SHARED_DIR = "/data/home/jak38842/disk/fact_checker/pubmed_db_cache"
+SHARED_DIR = "/home/jak38842/ai-day/pubmedCache"
 
 def wait_for_health(port, timeout=15):
     """Polls the health endpoint until it responds 200 OK."""
@@ -40,7 +40,7 @@ def check_process_alive(proc):
     return True
 
 
-def ensure_pubmed_proxy(port=8080):
+def ensure_pubmed_proxy(port=8765):
     """Checks if the proxy is running; if not, starts it and waits for health."""
 
     # 1. Quick Socket Check (Is anything listening?)
@@ -105,4 +105,4 @@ def ensure_pubmed_proxy(port=8080):
         print("        Process is running but not responsive. Killing it.")
         proc.kill()
 
-    sys.exit(1)
+    raise RuntimeError("PubMed proxy service failed to start. Check logs at: " + log_path)

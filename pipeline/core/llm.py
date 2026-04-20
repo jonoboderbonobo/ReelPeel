@@ -17,13 +17,13 @@ class LLMService:
         }
         if not env_base_url and multi_enabled:
             host = os.environ.get("OLLAMA_MULTI_HOST", "127.0.0.1")
-            base_port = os.environ.get("OLLAMA_MULTI_BASE_PORT", "11434")
+            base_port = os.environ.get("OLLAMA_MULTI_BASE_PORT", "8000")
             env_base_url = f"http://{host}:{base_port}/v1"
 
         self.base_url = (
             config.get("base_url")
             or env_base_url
-            or "http://localhost:11434/v1"
+            or "http://localhost:8000/v1"
         )
         self.api_key = (
             config.get("api_key")
@@ -53,7 +53,7 @@ class LLMService:
         self.context_length = None
         if ctx_val is None:
             base_url_lower = (self.base_url or "").lower()
-            if "ollama" in base_url_lower or "11434" in base_url_lower:
+            if "ollama" in base_url_lower or "11434" in base_url_lower or "8000" in base_url_lower:
                 ctx_val = 65536
         if ctx_val is not None:
             try:
